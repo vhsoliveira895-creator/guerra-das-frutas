@@ -2898,7 +2898,7 @@ updatePowers();
 <script>(function(){
 var box=document.getElementById('updateCheck'),lab=document.getElementById('updateLabel'),fill=document.getElementById('updateFill');
 if(!box||!lab||!fill)return;
-var MINHA=11,pct=0,done=false,resultado=null,inicio=Date.now();
+var MINHA=13,pct=0,done=false,resultado=null,inicio=Date.now();
 function set(p,txt){pct=Math.max(pct,Math.min(100,p));fill.style.width=pct+'%';lab.textContent=txt+' '+Math.round(pct)+'%'}
 /* aparece com calma, sem surgir de repente */
 setTimeout(function(){box.classList.add('on')},900);
@@ -2929,7 +2929,9 @@ function concluir(){
  /* mesmo com resposta rápida, a verificação dura o tempo de ser vista com calma */
  var espera=Math.max(0,5000-(Date.now()-inicio));
  setTimeout(function(){
-  if(resultado&&resultado.versao>MINHA){
+  var jaNessa=(location.search.match(/[?&]v=(\d+)/)||[])[1];
+  /* anti-loop: se ja foi redirecionado para esta versao, nao redireciona de novo */
+  if(resultado&&resultado.versao>MINHA&&!(jaNessa&&+jaNessa>=resultado.versao)){
    done=true;if(iv)clearInterval(iv);
    fill.style.transitionDuration='.6s';set(95,'Atualização encontrada! Baixando...');
    setTimeout(function(){location.href='https://vhsoliveira895-creator.github.io/guerra-das-frutas/?v='+resultado.versao},1150);
